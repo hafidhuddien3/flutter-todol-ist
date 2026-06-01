@@ -1,3 +1,4 @@
+
 class Todo {
   final String id;
   final String todo;
@@ -14,7 +15,7 @@ class Todo {
 
   // Create Todo from Map
   factory Todo.fromJson(Map<String, dynamic> json) => Todo(
-        id: json["id"],
+        id: json['id'].toString(),
         todo: json["todo"],
         completed: json["completed"],
       );

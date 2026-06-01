@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_261/services/todo_provider.dart';
 import 'package:flutter_application_261/storage/shared_todo.dart';
+import 'package:flutter_application_261/storage/shared_todo_API.dart';
 import 'package:flutter_application_261/type/todo.dart';
-
-final storage = TodoStorageService();
 
 class TodoForm extends StatefulWidget {
   final String? todoId;
@@ -14,6 +14,11 @@ class TodoForm extends StatefulWidget {
 
 class TodoFormState extends State<TodoForm>
     with SingleTickerProviderStateMixin {
+  bool useApi = useApiProvider;
+
+  ITodoService get storage =>
+      useApi ? TodoStorageAPIService() : TodoStorageService();
+
   final _formKey = GlobalKey<FormState>();
   final _todoController = TextEditingController();
 

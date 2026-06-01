@@ -1,8 +1,9 @@
 import 'dart:convert';
+import 'package:flutter_application_261/services/todo_provider.dart';
 import 'package:flutter_application_261/type/todo.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class TodoStorageService {
+class TodoStorageService implements ITodoService {
   static const String _todosKey = 'todos';
 
   /// Save list of todos

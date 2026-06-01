@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_261/services/todo_provider.dart';
 import 'package:flutter_application_261/type/todo.dart';
 
 class TodoTable extends StatelessWidget {
@@ -19,6 +20,17 @@ class TodoTable extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
+        Text(
+          useApiProvider == false ? "Todo (Local)" : "Todo (API)"
+        ),
+        const SizedBox(height: 20),
+        ElevatedButton(
+          onPressed: () {
+            useApiProvider = !useApiProvider;
+             Navigator.pushNamed(context, '/');
+          },
+          child: const Text("Change Local/API"),
+        ),
         const SizedBox(height: 20),
         ElevatedButton(
           onPressed: () {

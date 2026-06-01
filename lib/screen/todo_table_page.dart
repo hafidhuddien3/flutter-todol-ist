@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_261/http/api.dart';
+import 'package:flutter_application_261/services/todo_provider.dart';
 import 'package:flutter_application_261/storage/shared_todo.dart';
+import 'package:flutter_application_261/storage/shared_todo_API.dart';
 import 'package:flutter_application_261/type/todo.dart';
 import 'package:flutter_application_261/widget/todo_table.dart';
 
@@ -11,7 +14,11 @@ class TodoScreen extends StatefulWidget {
 }
 
 class _TodoScreenState extends State<TodoScreen> {
-  final storage = TodoStorageService();
+  bool useApi = useApiProvider;
+
+  ITodoService get storage =>
+      useApi ? TodoStorageAPIService() : TodoStorageService();
+
   List<Todo> todos = [];
 
   @override
@@ -21,10 +28,30 @@ class _TodoScreenState extends State<TodoScreen> {
   }
 
   Future<void> _loadTodos() async {
-    final loaded = await storage.getTodos();
-    setState(() {
-      todos = loaded;
-    });
+    print('useApi-' + useApi.toString());
+    if (useApi == true) {
+      final loaded = await storage.getTodos();
+      if (loaded.isNotEmpty) {
+        setState(() {
+          todos = loaded;
+        });
+        // do something with loaded
+      } else {
+        final todosAPI = await getTodosAPI();
+        print('todos' + todos.toString());
+        final todosTypeConvert =
+            todosAPI.map((item) => Todo.fromJson(item)).toList();
+        storage.saveTodos(todosTypeConvert);
+        setState(() {
+          todos = todosAPI.map((item) => Todo.fromJson(item)).toList();
+        });
+      }
+    } else {
+      final loaded = await storage.getTodos();
+      setState(() {
+        todos = loaded;
+      });
+    }
   }
 
   @override
@@ -40,12 +67,7 @@ class _TodoScreenState extends State<TodoScreen> {
         _loadTodos();
       },
       onEdit: (id) {
-        print('id-'+id);
-        Navigator.pushNamed(
-          context,
-          '/form',
-          arguments: id, 
-        );
+        Navigator.pushNamed(context, '/form', arguments: id);
       },
     );
   }
